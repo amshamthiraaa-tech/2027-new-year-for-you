@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b20">
+  <title>Happy New Year 2027! — From Dev</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='.9em' font-size='56'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Pacifico&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #fff9f3;
+      --muted: #d7cde5;
+      --pink: #ff6fae;
+      --gold: #ffd879;
+      --glass: rgba(255, 255, 255, .09);
+      --line: rgba(255, 255, 255, .16);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { min-height: 100%; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% -18%, rgba(116, 64, 174, .52), transparent 58%),
+        radial-gradient(ellipse at 8% 85%, rgba(64, 34, 109, .27), transparent 43%),
+        #100b20;
+      font-family: "DM Sans", sans-serif;
+    }
+
+    button, input { font: inherit; }
+    button:focus-visible, label:focus-within {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .sky {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1px 1px at 11% 22%, #fff 50%, transparent 100%),
+        radial-gradient(1px 1px at 73% 17%, #fff 50%, transparent 100%),
+        radial-gradient(1px 1px at 89% 73%, #fff 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 27% 82%, #fff 50%, transparent 100%),
+        radial-gradient(1px 1px at 56% 51%, #fff 50%, transparent 100%);
+      background-size: 270px 240px, 330px 280px, 390px 320px, 290px 310px, 350px 300px;
+      opacity: .48;
+    }
+
+    #fireworks {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .music-bar {
+      position: fixed;
+      z-index: 5;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      max-width: calc(100vw - 32px);
+      padding: 8px 10px 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(20, 13, 35, .76);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, .2);
+      backdrop-filter: blur(14px);
+      font-size: .82rem;
+    }
+
+    .music-name { color: #f0e9fa; white-space: nowrap; }
+    .music-btn, .upload-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      padding: 6px 12px;
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: 999px;
+      color: white;
+      background: rgba(255,255,255,.12);
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease;
+      white-space: nowrap;
+    }
+
+    .music-btn { background: #e94f96; border-color: transparent; font-weight: 700; }
+    .music-btn:hover, .upload-label:hover { transform: translateY(-1px); background-color: #fa65a8; }
+    .upload-label:hover { background-color: rgba(255,255,255,.2); }
+    #song-file { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+    .audio-status { position: absolute; top: calc(100% + 7px); right: 5px; width: max-content; max-width: min(320px, calc(100vw - 42px)); color: var(--muted); font-size: .76rem; text-align: right; }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      min-height: 100vh;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 88px 18px 34px;
+    }
+
+    .question-card {
+      width: min(100%, 470px);
+      padding: clamp(26px, 7vw, 46px);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.055));
+      box-shadow: 0 24px 80px rgba(0,0,0,.32), inset 0 1px rgba(255,255,255,.08);
+      text-align: center;
+      backdrop-filter: blur(17px);
+      animation: card-in .75s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .eyebrow {
+      margin: 0 0 13px;
+      color: var(--gold);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, p { margin-top: 0; }
+    .question-card h1 {
+      margin-bottom: 12px;
+      font: 2.2rem/1.2 "Pacifico", cursive;
+      color: var(--gold);
+      text-shadow: 0 0 24px rgba(255,216,121,.26);
+    }
+
+    .question-card .question-copy { margin-bottom: 27px; color: #e6ddef; line-height: 1.7; }
+    .question-copy strong { color: white; font-size: 1.15rem; }
+    .button-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; min-height: 62px; }
+
+    .answer {
+      min-height: 52px;
+      padding: 12px 25px;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 16px;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0,0,0,.22);
+      transition: transform .2s cubic-bezier(.2,.8,.2,1), filter .2s ease;
+    }
+
+    .answer:hover { filter: brightness(1.1); }
+    .answer:active { transform: scale(.97); }
+    #yes-btn {
+      z-index: 1;
+      background: linear-gradient(135deg, #30d981, #13884e);
+      box-shadow: 0 8px 28px rgba(34,197,94,.32);
+      transform: scale(var(--yes-scale, 1));
+      transform-origin: center;
+    }
+    #no-btn { background: linear-gradient(135deg, #fb6473, #bd3154); }
+    .tiny-note { margin: 23px 0 0; color: rgba(236,225,249,.63); font-size: .78rem; }
+
+    .celebration {
+      display: none;
+      width: min(100%, 990px);
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 6px 0 24px;
+      text-align: center;
+    }
+    .celebration.is-visible { display: flex; animation: card-in .8s ease both; }
+
+    .beat-title {
+      display: flex;
+      min-height: 76px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: .04em;
+      margin: 0;
+      color: var(--gold);
+      font: 700 clamp(2rem, 7vw, 4.65rem)/1.15 "Space Grotesk", sans-serif;
+      letter-spacing: .045em;
+      text-shadow: 0 0 22px rgba(255,216,121,.38), 0 0 46px rgba(255,111,174,.2);
+    }
+    .beat-letter { display: inline-block; will-change: transform; }
+    .beat-space { width: .32em; }
+
+    .stage {
+      display: flex;
+      height: 156px;
+      align-items: flex-end;
+      justify-content: center;
+      gap: clamp(38px, 9vw, 90px);
+      margin-top: -6px;
+      perspective: 600px;
+    }
+    .character {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: bounce 1.05s infinite cubic-bezier(.28,.84,.42,1);
+      transform-style: preserve-3d;
+    }
+    .character:nth-child(2) { animation-delay: .18s; }
+    .char-head {
+      position: relative;
+      z-index: 1;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 29%, #ffe6c9, #d89c65);
+      box-shadow: inset -6px -6px 12px rgba(0,0,0,.16), 0 7px 14px rgba(0,0,0,.2);
+    }
+    .boy .char-head::before, .girl .char-head::before {
+      position: absolute;
+      z-index: -1;
+      content: "";
+      background: #30243c;
+    }
+    .boy .char-head::before { top: -4px; left: -2px; width: 58px; height: 26px; border-radius: 28px 28px 12px 12px; }
+    .girl .char-head::before { top: -5px; left: -6px; width: 66px; height: 45px; border-radius: 34px 34px 18px 18px; background: #542f34; }
+    .eyes { position: absolute; top: 26px; left: 50%; display: flex; gap: 13px; transform: translateX(-50%); }
+    .eyes span { width: 5px; height: 5px; border-radius: 50%; background: #251b27; }
+    .smile { position: absolute; bottom: 10px; left: 50%; width: 14px; height: 7px; border-bottom: 2px solid #a95049; border-radius: 0 0 12px 12px; transform: translateX(-50%); }
+    .char-body { width: 46px; height: 48px; margin-top: -3px; border-radius: 16px 16px 12px 12px; background: linear-gradient(135deg, #71b9ff, #3654dc); box-shadow: inset -6px -6px 12px rgba(0,0,0,.18), 0 8px 16px rgba(0,0,0,.24); }
+    .girl .char-body { width: 54px; border-radius: 18px 18px 28px 28px; background: linear-gradient(135deg, #ff9ccc, #d63b82); }
+    .char-label { margin-top: 7px; color: #f5eafa; font-size: .79rem; font-weight: 700; }
+
+    .note-card {
+      width: min(100%, 700px);
+      padding: clamp(23px, 5vw, 36px);
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.055));
+      box-shadow: 0 18px 55px rgba(0,0,0,.25);
+      color: #f4edf9;
+      line-height: 1.8;
+      text-align: left;
+      backdrop-filter: blur(16px);
+    }
+    .note-card h2 { margin-bottom: 15px; color: #ff9dc6; font: 1.8rem "Pacifico", cursive; text-align: center; }
+    .note-card p { margin-bottom: 12px; }
+    .note-card p:last-of-type { margin-bottom: 0; }
+    .signature { margin-top: 18px; color: var(--gold); font: 1.35rem "Pacifico", cursive; text-align: right; }
+
+    .pets-grid { display: grid; width: min(100%, 760px); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .pet-card {
+      padding: 12px 12px 17px;
+      border-radius: 15px;
+      color: #3e3150;
+      background: #fffaf5;
+      box-shadow: 0 14px 32px rgba(0,0,0,.28);
+      transform: rotate(var(--rot, 0deg));
+      transition: transform .25s ease;
+    }
+    .pet-card:hover { z-index: 1; transform: rotate(0) translateY(-5px); }
+    .pet-art { display: grid; height: 138px; place-items: center; margin-bottom: 11px; border-radius: 9px; background: linear-gradient(135deg, #f8dce9, #e1e3ff); font-size: 4.4rem; }
+    .pet-caption { font: 600 .95rem "Space Grotesk", sans-serif; }
+    .footer-note { color: rgba(236,225,249,.54); font-size: .78rem; }
+
+    @keyframes card-in { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes bounce { 0%, 100% { transform: translateY(0) scaleY(.95) scaleX(1.04) rotateY(-7deg); } 50% { transform: translateY(-31px) scaleY(1.04) scaleX(.97) rotateY(7deg); } }
+
+    @media (max-width: 600px) {
+      .music-bar { top: 10px; right: 10px; gap: 6px; padding: 6px 7px 6px 10px; font-size: .72rem; }
+      .music-btn, .upload-label { min-height: 32px; padding: 5px 9px; font-size: .72rem; }
+      .page { padding: 78px 16px 24px; }
+      .question-card { border-radius: 24px; }
+      .question-card h1 { font-size: 1.9rem; }
+      .celebration { gap: 22px; }
+      .beat-title { min-height: 58px; letter-spacing: .015em; }
+      .stage { height: 143px; }
+      .note-card { border-radius: 21px; line-height: 1.72; }
+      .pets-grid { max-width: 380px; grid-template-columns: 1fr; gap: 15px; }
+      .pet-card { display: grid; grid-template-columns: 105px 1fr; align-items: center; gap: 13px; padding: 10px; text-align: left; }
+      .pet-art { height: 90px; margin: 0; font-size: 3.2rem; }
+      .pet-caption { padding-right: 5px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .beat-letter { will-change: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+
+  <aside class="music-bar" aria-label="Music controls">
+    <span class="music-name" aria-hidden="true">♫ For a Reason</span>
+    <button class="music-btn" id="play-toggle" type="button" aria-label="Play music">Play</button>
+    <label class="upload-label" for="song-file">Choose song</label>
+    <input id="song-file" type="file" accept="audio/*">
+    <audio id="bg-audio" src="song.mp3" loop preload="none"></audio>
+    <span class="audio-status" id="audio-status" role="status" aria-live="polite"></span>
+  </aside>
+
+  <div class="page">
+    <section class="question-card" id="question-screen" aria-labelledby="question-title">
+      <p class="eyebrow">A little question before midnight</p>
+      <h1 id="question-title">Wait... before 2027 ✨</h1>
+      <p class="question-copy">One super important question first:<br><strong>Do you love me?</strong></p>
+      <div class="button-row">
+        <button class="answer" id="yes-btn" type="button">Yes! ❤️</button>
+        <button class="answer" id="no-btn" type="button">No</button>
+      </div>
+      <p class="tiny-note" id="answer-hint">Choose honestly. (There may be a tiny bribe.)</p>
+    </section>
+
+    <main class="celebration" id="celebration-screen" aria-labelledby="beat-title" aria-hidden="true">
+      <h1 class="beat-title" id="beat-title" aria-label="Happy New Year 2027!"></h1>
+      <div class="stage" aria-label="Dev and you celebrating together">
+        <div class="character boy" aria-hidden="true">
+          <div class="char-head"><div class="eyes"><span></span><span></span></div><div class="smile"></div></div>
+          <div class="char-body"></div><div class="char-label">Dev</div>
+        </div>
+        <div class="character girl" aria-hidden="true">
+          <div class="char-head"><div class="eyes"><span></span><span></span></div><div class="smile"></div></div>
+          <div class="char-body"></div><div class="char-label">You ❤️</div>
+        </div>
+      </div>
+
+      <article class="note-card">
+        <h2>Happy New Year, My Favorite Person!</h2>
+        <p>I knew you'd say yes (okay, maybe after a little convincing 😄). As this new year begins, I just want you to know how deeply I care about you. You make every ordinary day feel brighter, warmer, and way more fun just by being in it.</p>
+        <p>Thank you for every laugh, every little moment, and for being someone I genuinely cherish. I'm so lucky to walk into 2027 with you—here's to more memories, more silly moments, and always having each other's back.</p>
+        <div class="signature">Always yours, Dev ❤️</div>
+      </article>
+
+      <section class="pets-grid" aria-label="A few cute little reminders">
+        <article class="pet-card" style="--rot: -2deg"><div class="pet-art" aria-hidden="true">🐱</div><div class="pet-caption">Cuteness like a sleepy cat</div></article>
+        <article class="pet-card" style="--rot: 1.5deg"><div class="pet-art" aria-hidden="true">🐹</div><div class="pet-caption">Tiny and precious like a hamster</div></article>
+        <article class="pet-card" style="--rot: -1deg"><div class="pet-art" aria-hidden="true">🐰</div><div class="pet-caption">Hopping into 2027 together!</div></article>
+      </section>
+      <p class="footer-note">Made with love, just for you ✨</p>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const questionScreen = document.getElementById("question-screen");
+      const celebrationScreen = document.getElementById("celebration-screen");
+      const yesButton = document.getElementById("yes-btn");
+      const noButton = document.getElementById("no-btn");
+      const answerHint = document.getElementById("answer-hint");
+      const audio = document.getElementById("bg-audio");
+      const fileInput = document.getElementById("song-file");
+      const playButton = document.getElementById("play-toggle");
+      const audioStatus = document.getElementById("audio-status");
+      const musicName = document.querySelector(".music-name");
+      const title = document.getElementById("beat-title");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      const noMessages = [
+        "No", "Are you sure?", "Really sure?", "Think again!",
+        "Come on 🥺", "Don't break my heart!", "Last chance!", "Just click Yes! 😭"
+      ];
+      const colors = ["#ffd879", "#ff6fae", "#69e9a1", "#83baff", "#d0a1ff"];
+      let noClicks = 0;
+      let audioContext;
+      let analyser;
+      let source;
+      let frequencyData;
+      let animationFrame = 0;
+      let fireworkFrame = 0;
+      let fireworkTimer = 0;
+      let synthTimer = 0;
+      let synthStep = 0;
+      let particles = [];
+      let objectUrl = "";
+      let isCelebrating = false;
+      let usingSynth = false;
+      let lastBeat = 0;
+      const letters = [];
+
+      for (const character of "HAPPY NEW YEAR 2027!") {
+        const span = document.createElement("span");
+        if (character === " ") {
+          span.className = "beat-space";
+          span.setAttribute("aria-hidden", "true");
+        } else {
+          span.className = "beat-letter";
+          span.textContent = character;
+          span.setAttribute("aria-hidden", "true");
+          letters.push(span);
+        }
+        title.appendChild(span);
+      }
+
+      noButton.addEventListener("click", () => {
+        noClicks += 1;
+        const scale = Math.min(1 + noClicks * 0.12, 1.72);
+        yesButton.style.setProperty("--yes-scale", scale);
+        noButton.textContent = noMessages[Math.min(noClicks, noMessages.length - 1)];
+        answerHint.textContent = "The yes button is getting harder to miss… 💚";
+      });
+
+      yesButton.addEventListener("click", () => {
+        if (isCelebrating) return;
+        isCelebrating = true;
+        questionScreen.hidden = true;
+        celebrationScreen.classList.add("is-visible");
+        celebrationScreen.setAttribute("aria-hidden", "false");
+        startFireworks();
+        startBeatAnimation();
+        playAudio();
+        title.focus?.({ preventScroll: true });
+      });
+
+      async function ensureAnalyser() {
+        if (!window.AudioContext && !window.webkitAudioContext) return;
+        if (!audioContext) {
+          audioContext = new (window.AudioContext || window.webkitAudioContext)();
+          analyser = audioContext.createAnalyser();
+          analyser.fftSize = 128;
+          frequencyData = new Uint8Array(analyser.frequencyBinCount);
+          source = audioContext.createMediaElementSource(audio);
+          source.connect(analyser);
+          analyser.connect(audioContext.destination);
+        }
+        if (audioContext.state === "suspended") await audioContext.resume();
+      }
+
+      async function playAudio() {
+        stopSynth();
+        const playback = audio.play();
+        const analyserSetup = ensureAnalyser().catch(() => {});
+        try {
+          await playback;
+          await analyserSetup;
+          usingSynth = false;
+          musicName.textContent = objectUrl ? `♫ ${fileInput.files[0].name}` : "♫ For a Reason";
+          playButton.textContent = "Pause";
+          playButton.setAttribute("aria-label", "Pause music");
+          audioStatus.textContent = "";
+        } catch (error) {
+          try {
+            await startSynth();
+            usingSynth = true;
+            musicName.textContent = "♫ New Year beat";
+            playButton.textContent = "Pause";
+            playButton.setAttribute("aria-label", "Pause music");
+            audioStatus.textContent = "Playing the built-in celebration beat.";
+          } catch (synthError) {
+            playButton.textContent = "Play";
+            playButton.setAttribute("aria-label", "Play music");
+            audioStatus.textContent = "Audio isn't available in this browser.";
+          }
+        }
+      }
+
+      async function startSynth() {
+        if (!audioContext) {
+          if (!window.AudioContext && !window.webkitAudioContext) throw new Error("Web Audio is unavailable.");
+          audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioContext.state === "suspended") await audioContext.resume();
+        if (synthTimer) return;
+
+        const progression = [
+          [261.63, 329.63, 392.00, 523.25],
+          [220.00, 261.63, 329.63, 440.00],
+          [174.61, 220.00, 261.63, 349.23],
+          [196.00, 246.94, 293.66, 392.00]
+        ];
+        synthStep = 0;
+        const playNote = (frequency, start, duration, type, volume) => {
+          const oscillator = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          oscillator.type = type;
+          oscillator.frequency.setValueAtTime(frequency, start);
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(volume, start + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+          oscillator.connect(gain);
+          gain.connect(audioContext.destination);
+          oscillator.start(start);
+          oscillator.stop(start + duration + 0.03);
+        };
+        const playStep = () => {
+          const step = synthStep++;
+          const chord = progression[Math.floor(step / 4) % progression.length];
+          const now = audioContext.currentTime;
+          playNote(chord[step % 4], now, 0.32, "sine", 0.075);
+          if (step % 4 === 0) playNote(chord[0] / 2, now, 0.55, "triangle", 0.055);
+          if (step % 2 === 0) {
+            playNote(chord[1], now, 0.5, "sine", 0.018);
+            playNote(chord[2], now, 0.5, "sine", 0.018);
+          }
+        };
+        playStep();
+        synthTimer = window.setInterval(playStep, 360);
+      }
+
+      function stopSynth() {
+        if (synthTimer) window.clearInterval(synthTimer);
+        synthTimer = 0;
+        usingSynth = false;
+      }
+
+      function pauseAudio() {
+        audio.pause();
+        stopSynth();
+        if (audioContext && audioContext.state === "running") audioContext.suspend();
+        playButton.textContent = "Play";
+        playButton.setAttribute("aria-label", "Play music");
+      }
+
+      playButton.addEventListener("click", () => {
+        if (usingSynth || !audio.paused) pauseAudio();
+        else playAudio();
+      });
+
+      fileInput.addEventListener("change", async (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        stopSynth();
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        objectUrl = URL.createObjectURL(file);
+        audio.src = objectUrl;
+        audio.load();
+        musicName.textContent = `♫ ${file.name}`;
+        audioStatus.textContent = "";
+        await playAudio();
+      });
+
+      audio.addEventListener("error", () => {
+        if (audio.currentSrc && !objectUrl && !usingSynth) audioStatus.textContent = "Starting the built-in celebration beat…";
+      });
+
+      function startBeatAnimation() {
+        if (animationFrame || reducedMotion.matches) return;
+        const beatColors = colors;
+        function tick(now) {
+          let energy = 0;
+          if (analyser && frequencyData && !audio.paused) {
+            analyser.getByteFrequencyData(frequencyData);
+            for (let i = 0; i < 8; i++) energy += frequencyData[i];
+            energy /= 8 * 255;
+          } else {
+            energy = (Math.sin(now * .008) + 1) * .16;
+          }
+          const pulse = energy > .22 && now - lastBeat > 140;
+          if (pulse) lastBeat = now;
+          letters.forEach((element, index) => {
+            const wave = Math.sin(now * .0035 + index * .7);
+            const lift = wave * 3 + energy * 17;
+            const scale = 1 + energy * .2 + (pulse && index % 3 === 0 ? .08 : 0);
+            element.style.transform = `translateY(${-lift}px) scale(${scale})`;
+            element.style.color = beatColors[(Math.floor(now / 260) + index) % beatColors.length];
+          });
+          animationFrame = requestAnimationFrame(tick);
+        }
+        animationFrame = requestAnimationFrame(tick);
+      }
+
+      const canvas = document.getElementById("fireworks");
+      const context = canvas.getContext("2d");
+      let pixelRatio = 1;
+      function resizeCanvas() {
+        pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * pixelRatio);
+        canvas.height = Math.floor(window.innerHeight * pixelRatio);
+        canvas.style.width = `${window.innerWidth}px`;
+        canvas.style.height = `${window.innerHeight}px`;
+        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      }
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+      resizeCanvas();
+
+      function spawnFirework() {
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        const x = 30 + Math.random() * Math.max(1, width - 60);
+        const y = 30 + Math.random() * height * .48;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        for (let i = 0; i < 34; i++) {
+          const angle = Math.PI * 2 * i / 34;
+          const speed = 1.2 + Math.random() * 3;
+          particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, alpha: 1, color });
+        }
+      }
+
+      function animateFireworks() {
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        context.clearRect(0, 0, width, height);
+        particles = particles.filter((particle) => {
+          particle.x += particle.vx;
+          particle.y += particle.vy;
+          particle.vy += .035;
+          particle.alpha -= .016;
+          if (particle.alpha <= 0) return false;
+          context.globalAlpha = particle.alpha;
+          context.fillStyle = particle.color;
+          context.beginPath();
+          context.arc(particle.x, particle.y, 2, 0, Math.PI * 2);
+          context.fill();
+          return true;
+        });
+        context.globalAlpha = 1;
+        fireworkFrame = requestAnimationFrame(animateFireworks);
+      }
+
+      function startFireworks() {
+        if (reducedMotion.matches || fireworkFrame) return;
+        spawnFirework();
+        animateFireworks();
+        fireworkTimer = window.setInterval(spawnFirework, 1100);
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          if (fireworkFrame) cancelAnimationFrame(fireworkFrame);
+          fireworkFrame = 0;
+          if (fireworkTimer) window.clearInterval(fireworkTimer);
+          fireworkTimer = 0;
+          if (animationFrame) cancelAnimationFrame(animationFrame);
+          animationFrame = 0;
+        } else if (isCelebrating) {
+          animateFireworks();
+          if (!reducedMotion.matches) fireworkTimer = window.setInterval(spawnFirework, 1100);
+          startBeatAnimation();
+        }
+      });
+
+      reducedMotion.addEventListener?.("change", () => {
+        if (reducedMotion.matches) {
+          if (animationFrame) cancelAnimationFrame(animationFrame);
+          if (fireworkFrame) cancelAnimationFrame(fireworkFrame);
+          if (fireworkTimer) window.clearInterval(fireworkTimer);
+          animationFrame = fireworkFrame = fireworkTimer = 0;
+          particles = [];
+          context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        } else if (isCelebrating) {
+          startBeatAnimation();
+          startFireworks();
+        }
+      });
+
+      window.addEventListener("pagehide", () => {
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+      });
+    })();
+  </script>
+</body>
+</html>
